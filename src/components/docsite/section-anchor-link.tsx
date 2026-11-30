@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { type MouseEvent, useEffect, useState } from "react";
 
 import { Icon } from "@/components/ui/icon";
+import { TELEMETRY_EVENTS, track } from "@/lib/telemetry";
 
 interface SectionAnchorLinkProps {
   id: string;
@@ -40,8 +41,22 @@ export function SectionAnchorLink({ id, title }: SectionAnchorLinkProps) {
     try {
       await navigator.clipboard.writeText(url);
       setHasCopied(true);
+      const pageType = pathname.startsWith("/primitives/")
+        ? "primitive"
+        : "blok";
+      const itemName = pathname.split("/")[2];
+      track(TELEMETRY_EVENTS.copy_url, {
+        page: pageType,
+        path: pathname,
+        href: url,
+        section_id: id,
+        section_title: title,
+        ...(pageType === "primitive"
+          ? { component_name: itemName }
+          : { block_name: itemName }),
+      });
     } catch {
-      // Clipboard unavailable (e.g. insecure context); nothing to copy.
+      console.error("Failed to copy section link to clipboard");
     }
   };
 
