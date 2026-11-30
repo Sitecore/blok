@@ -143,6 +143,10 @@ export function RightSidebar({
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.scrollY - offset;
 
+      if (window.location.hash !== `#${id}`) {
+        window.history.pushState(null, "", `#${id}`);
+      }
+
       window.scrollTo({
         top: offsetPosition,
         behavior: "smooth",
