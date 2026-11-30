@@ -36,14 +36,12 @@ export function SectionAnchorLink({ id, title }: SectionAnchorLinkProps) {
     event.preventDefault();
 
     const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${id}`;
-    window.history.pushState(null, "", `#${id}`);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
     try {
       await navigator.clipboard.writeText(url);
       setHasCopied(true);
     } catch {
-      // Clipboard unavailable; the URL hash is still updated.
+      // Clipboard unavailable (e.g. insecure context); nothing to copy.
     }
   };
 
