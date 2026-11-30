@@ -3,6 +3,7 @@ import { Renderer } from "@/app/demo/[name]/renderer";
 import { CodeBlock } from "@/components/code-block";
 import DemoTab from "@/components/demo-tab";
 import InstallationCodeBlock from "@/components/docsite/installation-code-block";
+import { SectionAnchorLink } from "@/components/docsite/section-anchor-link";
 import { blokDemoCodeFilesByName } from "@/lib/docsite/blok-demo-code-files";
 import type { docsiteRegistry } from "@/lib/docsite/docsite-registry";
 import { loadDemoCodeFiles } from "@/lib/docsite/load-demo-code-files";
@@ -67,9 +68,15 @@ export default async function DemoPage({
             <div
               key={title}
               id={component.component as string}
-              className="flex flex-col gap-6"
+              className="flex scroll-mt-20 flex-col gap-6"
             >
-              <h2 className="font-semibold text-xl">{title}</h2>
+              <h2 className="group flex items-center gap-2 font-semibold text-xl">
+                {title}
+                <SectionAnchorLink
+                  id={component.component as string}
+                  title={title}
+                />
+              </h2>
               {component.pre}
               <DemoTab
                 code={entry.code}
@@ -111,8 +118,11 @@ export default async function DemoPage({
       {preview.post}
 
       {/* Installation */}
-      <div id="installation" className="flex flex-col gap-3">
-        <h2 className="font-semibold text-3xl">Installation</h2>
+      <div id="installation" className="flex scroll-mt-20 flex-col gap-3">
+        <h2 className="group flex items-center gap-2 font-semibold text-3xl">
+          Installation
+          <SectionAnchorLink id="installation" title="Installation" />
+        </h2>
         {installation?.pre}
         <InstallationCodeBlock registryUrl={registryUrl} componentName={name} />
         {installation?.post}
@@ -120,8 +130,11 @@ export default async function DemoPage({
 
       {/* Usage */}
       {usage && (
-        <div id="usage" className="flex flex-col gap-3">
-          <h2 className="font-semibold text-3xl">Usage</h2>
+        <div id="usage" className="flex scroll-mt-20 flex-col gap-3">
+          <h2 className="group flex items-center gap-2 font-semibold text-3xl">
+            Usage
+            <SectionAnchorLink id="usage" title="Usage" />
+          </h2>
           {usage.pre}
           {usage.usage.map((code: string, index: number) => (
             <CodeBlock
@@ -141,9 +154,12 @@ export default async function DemoPage({
 
       {/* Examples */}
       {exampleSections && (
-        <div id="examples" className="flex flex-col gap-9">
+        <div id="examples" className="flex scroll-mt-20 flex-col gap-9">
           <div className="flex flex-col gap-6">
-            <h2 className="font-semibold text-3xl">Examples</h2>
+            <h2 className="group flex items-center gap-2 font-semibold text-3xl">
+              Examples
+              <SectionAnchorLink id="examples" title="Examples" />
+            </h2>
             <p className="text-sm text-muted-foreground">
               The following are examples of our {name} components.
             </p>

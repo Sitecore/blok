@@ -2,6 +2,7 @@
 
 import { CodeBlock, type CopyCodeContext } from "@/components/code-block";
 import { DemoCodeExplorer } from "@/components/docsite/demo-code-explorer";
+import { SectionAnchorLink } from "@/components/docsite/section-anchor-link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { LoadedDemoCodeFile } from "@/lib/docsite/demo-code-files";
 import { TELEMETRY_EVENTS, track } from "@/lib/telemetry";
@@ -110,10 +111,10 @@ export default function DemoTab({
     <Tabs
       id={id}
       defaultValue={defaultTab}
-      className="min-w-0 gap-0 overflow-hidden"
+      className="min-w-0 gap-0 overflow-hidden scroll-mt-20"
       onValueChange={handleTabChange}
     >
-      <div className="flex w-full items-end">
+      <div className="group flex w-full items-end">
         <TabsList className="rounded-none justify-start">
           <TabsTrigger value="preview" className="border-b">
             Preview
@@ -123,6 +124,7 @@ export default function DemoTab({
           </TabsTrigger>
         </TabsList>
         <div aria-hidden="true" className="h-9 min-w-0 flex-1 border-b" />
+        {id && <SectionAnchorLink id={id} title="Preview" />}
       </div>
       <TabsContent
         value="preview"
