@@ -58,6 +58,7 @@ import CheckboxDemo from "@/app/content/ui/checkbox/checkbox";
 import CheckboxWithDescriptionDemo from "@/app/content/ui/checkbox/checkbox-description";
 import DisabledCheckboxDemo from "@/app/content/ui/checkbox/checkbox-disabled";
 import EnabledCheckboxLabelDemo from "@/app/content/ui/checkbox/checkbox-label";
+import NestedCheckboxDemo from "@/app/content/ui/checkbox/checkbox-nested";
 import CircularProgressDemo from "@/app/content/ui/circular-progress/circular-progress";
 import CollapsibleDemo from "@/app/content/ui/collapsible/collapsible";
 import ComboboxDemo from "@/app/content/ui/combobox/combobox";
@@ -539,6 +540,11 @@ export const docsiteRegistry: Record<string, DocsiteRegistryEntry> = {
     name: "checkbox-label",
     path: "src/app/content/ui/checkbox/checkbox-label.tsx",
     component: EnabledCheckboxLabelDemo,
+  },
+  "checkbox-nested": {
+    name: "checkbox-nested",
+    path: "src/app/content/ui/checkbox/checkbox-nested.tsx",
+    component: NestedCheckboxDemo,
   },
   "circular-progress": {
     name: "circular-progress",
