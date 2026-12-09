@@ -66,7 +66,7 @@ export default function NestedCheckboxDemo() {
                 {group.label}
               </Label>
             </div>
-            <div className="ml-6 grid gap-2 border-l pl-4">
+            <div className="ml-6 grid gap-2 pl-4">
               {group.options.map((option) => {
                 const id = `nested-checkbox-${group.id}-${option
                   .toLowerCase()
