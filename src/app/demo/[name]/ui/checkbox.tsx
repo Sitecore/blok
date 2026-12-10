@@ -13,5 +13,6 @@ export const checkbox = {
     "With Description": { component: "checkbox-description" },
     Disabled: { component: "checkbox-disabled" },
     "Enabled Label": { component: "checkbox-label" },
+    Nested: { component: "checkbox-nested" },
   },
 };

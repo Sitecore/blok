@@ -255,6 +255,7 @@ export const rightSidebarMetadata: Record<string, RightSidebarMetadata> = {
           { id: "checkbox-description", title: "With Description" },
           { id: "checkbox-disabled", title: "Disabled" },
           { id: "checkbox-label", title: "Enabled Label" },
+          { id: "checkbox-nested", title: "Nested" },
         ],
       },
     ],
